@@ -1,0 +1,32 @@
+ document.getElementById("returnDate").min = this.value;
+});
+
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const name = document.getElementById("customerName").value.trim();
+ const phone = document.getElementById("customerPhone").value.trim();
+ const car = document.getElementById("selectedCar").value;
+ const pickup = document.getElementById("pickupDate").value;
+ const returning = document.getElementById("returnDate").value;
+
+ if(returning < pickup){
+  alert("Return date must be after pickup date.");
+  return;
+ }
+
+ const message =
+ "ROYAL CAR RENTALS - NEW BOOKING%0A%0A" +
+ "Customer Name: " + encodeURIComponent(name) + "%0A" +
+ "Mobile Number: " + encodeURIComponent(phone) + "%0A" +
+ "Selected Car: " + encodeURIComponent(car) + "%0A" +
+ "Pickup Date: " + encodeURIComponent(pickup) + "%0A" +
+ "Return Date: " + encodeURIComponent(returning);
+
+ const whatsappURL = "https://wa.me/919490043873?text=" + message;
+ window.open(whatsappURL,"_blank");
+});
+</script>
+
+</body>
+</html>
